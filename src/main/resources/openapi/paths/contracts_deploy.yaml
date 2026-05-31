@@ -1,0 +1,26 @@
+post:
+  tags:
+    - Contracts
+  summary: Desplegar un nuevo contrato para un evento
+  description: Inicia el proceso asíncrono de despliegue en Polygon.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/JobStatusRequest.yaml'
+  responses:
+    '202':
+      description: Petición aceptada. Se retorna el UUID del trabajo.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/JobStatusResponse.yaml'
+    '400':
+      $ref: '../responses/BadRequest.yaml'
+    '401':
+      $ref: '../responses/Unauthorized.yaml'
+    '403':
+      $ref: '../responses/Forbidden.yaml'
+    '500':
+      $ref: '../responses/InternalServerError.yaml'

@@ -1,0 +1,14 @@
+type: object
+properties:
+  eventId:
+    type: string
+    example: "MET-BOG-2026"
+  eventName:
+    type: string
+    example: "Metallica M72 World Tour"
+  eventSymbol:
+    type: string
+    example: "METBOG"
+  maxSupply:
+    type: integer
+    example: 50000

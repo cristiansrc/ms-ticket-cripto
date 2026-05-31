@@ -1,0 +1,26 @@
+post:
+  tags:
+    - Wallets
+  summary: Generar o vincular una billetera para un cliente
+  description: Se llama cuando un usuario se registra o loguea por primera vez desde React.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/WalletGenerateRequest.yaml'
+  responses:
+    '200':
+      description: Billetera vinculada exitosamente
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/WalletGenerateResponse.yaml'
+    '400':
+      $ref: '../responses/BadRequest.yaml'
+    '401':
+      $ref: '../responses/Unauthorized.yaml'
+    '403':
+      $ref: '../responses/Forbidden.yaml'
+    '500':
+      $ref: '../responses/InternalServerError.yaml'

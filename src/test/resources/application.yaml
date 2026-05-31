@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ms_ticket_cripto;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+  flyway:
+    enabled: false
+
+blockchain:
+  node-url: http://localhost:8545
+  funder-private-key: "1111111111111111111111111111111111111111111111111111111111111111"
+  wallet-factory-address: "0x0000000000000000000000000000000000000001"
+

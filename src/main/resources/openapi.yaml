@@ -1,0 +1,76 @@
+openapi: 3.0.0
+info:
+  title: Microservicio de Cripto - Portal de Boletas
+  description: Servicio encargado del despliegue de contratos, gestión de wallets y minteo de boletas NFT en Polygon.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/v1/ms-ticket-cripto
+    description: Servidor local para desarrollo y pruebas
+  - url: https://api.criptopass.com/v1/ms-ticket-cripto
+    description: Servidor de producción
+  - url: https://dev-api.criptopass.com/v1/ms-ticket-cripto
+    description: Servidor de desarrollo
+    
+tags:
+  - name: Contracts
+    description: Operaciones relacionadas con el despliegue y gestión de contratos de eventos.
+  - name: Wallets
+    description: Creación y gestión de billeteras para usuarios.
+  - name: Tickets
+    description: Operaciones de minteo de boletas NFT.
+
+paths:
+  /contracts/deploy:
+    $ref: './openapi/paths/contracts_deploy.yaml'
+  /contracts/status/{jobId}:
+    $ref: './openapi/paths/contracts_status.yaml'
+  /wallets/generate:
+    $ref: './openapi/paths/wallets_generate.yaml'
+  /tickets/mint:
+    $ref: './openapi/paths/tickets_mint.yaml'
+  /tickets/mint/{transactionId}:
+    $ref: './openapi/paths/tickets_mint_status.yaml'
+
+security:
+  - oauth2Auth: [read:profile, write:tickets]
+
+components:
+  schemas:
+    DeployRequest:
+      $ref: './openapi/schemas/JobStatusRequest.yaml'
+    JobStatusResponse:
+      $ref: './openapi/schemas/JobStatusResponse.yaml'
+    ErrorResponse:
+      $ref: './openapi/schemas/ErrorResponse.yaml'
+    MintRequest:
+      $ref: './openapi/schemas/MintRequest.yaml'
+    MintResponse:
+      $ref: './openapi/schemas/MintResponse.yaml'
+    WalletGenerateRequest:
+      $ref: './openapi/schemas/WalletGenerateRequest.yaml'
+    WalletGenerateResponse:
+      $ref: './openapi/schemas/WalletGenerateResponse.yaml'
+
+  responses:
+    BadRequest:
+      $ref: './openapi/responses/BadRequest.yaml'
+    Unauthorized:
+      $ref: './openapi/responses/Unauthorized.yaml'
+    Forbidden:
+      $ref: './openapi/responses/Forbidden.yaml'
+    NotFound:
+      $ref: './openapi/responses/NotFound.yaml'
+    InternalServerError:
+      $ref: './openapi/responses/InternalServerError.yaml'
+
+  securitySchemes:
+    oauth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://tu-servidor-liferay.com/oauth/authorize
+          tokenUrl: https://tu-servidor-liferay.com/oauth/token
+          scopes:
+            read:profile: Permite leer el perfil del usuario.
+            write:tickets: Permite emitir y gestionar boletas.

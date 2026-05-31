@@ -1,0 +1,28 @@
+get:
+  tags:
+    - Contracts
+  summary: Consultar el estado del despliegue
+  description: Permite verificar si el contrato ya está DEPLOYED y obtener su dirección.
+  parameters:
+    - name: jobId
+      in: path
+      required: true
+      description: UUID retornado por el endpoint de deploy.
+      schema:
+        type: string
+        format: uuid
+  responses:
+    '200':
+      description: Estado actual del trabajo de despliegue.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/JobStatusResponse.yaml'
+    '401':
+      $ref: '../responses/Unauthorized.yaml'
+    '403':
+      $ref: '../responses/Forbidden.yaml'
+    '404':
+      $ref: '../responses/NotFound.yaml'
+    '500':
+      $ref: '../responses/InternalServerError.yaml'

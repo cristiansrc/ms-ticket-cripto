@@ -1,0 +1,23 @@
+get:
+  tags:
+    - Wallets
+  summary: Consultar el estado de una billetera por User ID
+  description: Permite verificar el estado de la creación de una billetera y obtener su dirección si ya está confirmada.
+  parameters:
+    - name: userId
+      in: path
+      required: true
+      description: El ID del usuario.
+      schema:
+        type: integer
+  responses:
+    '200':
+      description: Estado actual de la billetera.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/WalletStatusResponse.yaml'
+    '404':
+      $ref: '../responses/NotFound.yaml'
+    '500':
+      $ref: '../responses/InternalServerError.yaml'

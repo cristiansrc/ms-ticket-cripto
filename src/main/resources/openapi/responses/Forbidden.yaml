@@ -1,0 +1,5 @@
+description: No autorizado. El token no tiene los permisos necesarios.
+content:
+  application/json:
+    schema:
+      $ref: '../schemas/ErrorResponse.yaml'

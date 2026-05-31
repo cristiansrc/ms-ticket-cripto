@@ -1,0 +1,25 @@
+get:
+  tags:
+    - Tickets
+  summary: Consultar estado de minteo por transactionId
+  description: Retorna el estado actual del envio del token consultando solo la base de datos.
+  parameters:
+    - name: transactionId
+      in: path
+      required: true
+      description: Identificador de la transaccion de compra usado para la solicitud de minteo.
+      schema:
+        type: string
+        format: uuid
+  responses:
+    '200':
+      description: Estado actual del minteo encontrado en base de datos.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/MintResponse.yaml'
+    '404':
+      $ref: '../responses/NotFound.yaml'
+    '500':
+      $ref: '../responses/InternalServerError.yaml'
+

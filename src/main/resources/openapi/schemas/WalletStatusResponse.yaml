@@ -1,0 +1,15 @@
+type: object
+properties:
+  userId:
+    type: integer
+    example: 101
+  status:
+    type: string
+    enum: [PENDING, CONFIRMED, FAILED]
+    example: "CONFIRMED"
+  walletAddress:
+    type: string
+    example: "0x1234567890abcdef..."
+  transactionHash:
+    type: string
+    example: "0xhash_de_la_transaccion_blockchain"

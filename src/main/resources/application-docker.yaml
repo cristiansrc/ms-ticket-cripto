@@ -1,0 +1,16 @@
+# =============================================================================
+# Perfil Docker para ms-ticket-cripto
+# =============================================================================
+# Este perfil se activa con SPRING_PROFILES_ACTIVE=docker
+# Configura la URL de Keycloak para usar el nombre de servicio Docker.
+# =============================================================================
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://keycloak:8080/realms/Ticket/protocol/openid-connect/certs

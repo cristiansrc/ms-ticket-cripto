@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: ms-ticket-cripto
+  main:
+    allow-bean-definition-overriding: true
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+
+  h2:
+    console:
+      enabled: true
+
+  flyway:
+    enabled: false
+
+  Jackson:
+    default-property-inclusion: non_null
+
+# Configuración de OpenAPI / Swagger UI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+blockchain:
+  node-url: ${BLOCKCHAIN_NODE_URL:http://localhost:8545}
+  funder-private-key: ${BLOCKCHAIN_PRIVATE_KEY:0x0000000000000000000000000000000000000000}
+  wallet-factory-address: ${WALLET_FACTORY_ADDRESS:0x0000000000000000000000000000000000000000}
+

@@ -1,0 +1,12 @@
+type: object
+properties:
+  jobId:
+    type: string
+    format: uuid
+    example: "550e8400-e29b-41d4-a716-446655440000"
+  status:
+    type: string
+    enum: [ACCEPTED, SENDING_TO_BLOCKCHAIN, PENDING_CONFIRMATION, DEPLOYED, FAILED]
+  message:
+    type: string
+    example: "El contrato se desplegó exitosamente."

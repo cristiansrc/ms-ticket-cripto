@@ -1,0 +1,5 @@
+type: object
+properties:
+  walletAddress:
+    type: string
+    example: "0x1234567890abcdef..."

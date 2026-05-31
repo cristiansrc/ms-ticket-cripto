@@ -1,0 +1,19 @@
+type: object
+required:
+  - status
+properties:
+  txHash:
+    type: string
+    example: "0xhash_de_la_transaccion_blockchain"
+  tokenId:
+    type: string
+    description: Identificador del NFT emitido en la colección del evento.
+    example: "1"
+  status:
+    type: string
+    description: Estado del envio del token a la billetera del cliente.
+    enum:
+      - PENDING
+      - CONFIRMED
+      - FAILED
+    example: PENDING

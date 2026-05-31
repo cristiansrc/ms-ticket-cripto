@@ -1,0 +1,26 @@
+post:
+  tags:
+    - Tickets
+  summary: Emitir (mintear) una boleta NFT
+  description: Llamado por el microservicio de transacciones tras confirmar el pago en Mercado Pago.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/MintRequest.yaml'
+  responses:
+    '201':
+      description: Solicitud de minteo enviada a la red
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/MintResponse.yaml'
+    '400':
+      $ref: '../responses/BadRequest.yaml'
+    '401':
+      $ref: '../responses/Unauthorized.yaml'
+    '403':
+      $ref: '../responses/Forbidden.yaml'
+    '500':
+      $ref: '../responses/InternalServerError.yaml'

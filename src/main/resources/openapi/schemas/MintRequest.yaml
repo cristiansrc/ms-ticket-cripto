@@ -1,0 +1,23 @@
+type: object
+required:
+  - transactionId
+  - jobId
+properties:
+  transactionId:
+    type: string
+    format: uuid
+    example: "550e8400-e29b-41d4-a716-446655440000"
+  jobId:
+    type: string
+    format: uuid
+    example: "550e8400-e29b-41d4-a716-446655440000"
+  metadata:
+    type: object
+    additionalProperties:
+      type: object
+    description: "Objeto JSON dinámico para almacenar metadatos variables del NFT (asiento, sección, beneficios, etc.)."
+    example:
+      seat: "VIP-A12"
+      section: "Oriental"
+      entry_gate: "Puerta 3"
+      benefit: "Acceso a zona VIP"

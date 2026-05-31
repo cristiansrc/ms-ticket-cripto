@@ -1,0 +1,5 @@
+description: No autenticado. El token de acceso falta o es inválido.
+content:
+  application/json:
+    schema:
+      $ref: '../schemas/ErrorResponse.yaml'
